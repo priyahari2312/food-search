@@ -1,0 +1,45 @@
+package com.nutriplan.foodsearch.client;
+
+import com.nutriplan.foodsearch.model.UsdaSearchResponse;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+
+import java.util.List;
+import java.util.Map;
+
+@Slf4j
+@Component
+@RequiredArgsConstructor
+public class UsdaApiClient {
+
+    @Value("${usda.api.base-url}")
+    private String baseUrl;
+
+    @Value("${usda.api.key}")
+    private String apiKey;
+
+    @Value("${usda.api.page-size}")
+    private int pageSize;
+
+    private final RestClient restClient = RestClient.create();
+
+    public UsdaSearchResponse search(String query) {
+        log.debug("Calling USDA API for query: {}", query);
+
+        return restClient.post()
+            .uri(baseUrl + "/foods/search?api_key=" + apiKey)
+            .header("Content-Type", "application/json")
+            .body(Map.of(
+                "query", query,
+                "dataType", List.of("SR Legacy", "Foundation"),
+                "pageSize", pageSize,
+                "sortBy", "dataType.keyword",
+                "sortOrder", "asc"
+            ))
+            .retrieve()
+            .body(UsdaSearchResponse.class);
+    }
+}

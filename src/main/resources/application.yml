@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: food-search-service
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  cache:
+    type: redis
+    redis:
+      time-to-live: 300000  # 5 minutes in ms
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+      - org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration
+
+usda:
+  api:
+    base-url: https://api.nal.usda.gov/fdc/v1
+    key: ${USDA_API_KEY}
+    page-size: 15
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.nutriplan: DEBUG
+
