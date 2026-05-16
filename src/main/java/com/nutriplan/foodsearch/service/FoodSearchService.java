@@ -9,8 +9,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @Slf4j
 @Service
@@ -32,17 +34,17 @@ public class FoodSearchService {
     );
 
     @Cacheable(value = "food-search", key = "#query.toLowerCase().trim()")
-    public List<Food> search(String query) {
+    public Optional<List<Food>> search(String query) {
         log.debug("Cache miss — fetching from USDA for: {}", query);
 
         var response = usdaApiClient.search(query);
-        if (response == null || response.getFoods() == null) {
-            return List.of();
-        }
 
-        return response.getFoods().stream()
-            .map(this::mapToFood)
-            .toList();
+        Optional<List<Food>> foodList = Optional.of(Optional.ofNullable(response.getFoods())
+                .orElse(Collections.emptyList())
+                .stream()
+                .map(this::mapToFood)
+                .toList());
+        return foodList;
     }
 
     private Food mapToFood(UsdaFoodItem item) {

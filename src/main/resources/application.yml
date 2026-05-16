@@ -1,4 +1,6 @@
 spring:
+  main:
+    allow-bean-definition-overriding: true
   application:
     name: food-search-service
   data:
@@ -14,6 +16,28 @@ spring:
       - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
       - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
       - org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration
+springdoc:
+  api-docs:
+    path: /v3/api-docs          # raw OpenAPI JSON — used by tools, Postman, etc.
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html      # browser UI
+    enabled: true
+    tags-sorter: alpha           # sort tags alphabetically in the UI
+    operations-sorter: alpha     # sort operations alphabetically within each tag
+    display-request-duration: true
+    try-it-out-enabled: true     # enable the "Try it out" button by default
+  show-actuator: false           # don't expose /actuator endpoints in Swagger
+  default-produces-media-type: application/json
+  default-consumes-media-type: application/json
+
+# ─── Disable Swagger in production (add to application-prod.yml) ──────────────
+#
+# springdoc:
+#   api-docs:
+#     enabled: false
+#   swagger-ui:
+#     enabled: false
 
 usda:
   api:
