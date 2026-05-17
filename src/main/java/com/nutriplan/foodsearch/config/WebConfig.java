@@ -10,11 +10,10 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
-            .allowedOrigins(
-                "http://localhost:5173",  // Vite dev server
-                "https://your-deployed-app.workers.dev"
-            )
-            .allowedMethods("GET", "POST")
-            .allowedHeaders("*");
+                .allowedOrigins(
+                        "http://localhost:5173"                      // Vite dev server
+                )
+                .allowedMethods("GET", "POST")
+                .allowedHeaders("Content-Type", "X-API-Key");    // explicit — no wildcard
     }
 }

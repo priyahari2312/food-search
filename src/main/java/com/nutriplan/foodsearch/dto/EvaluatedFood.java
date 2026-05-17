@@ -1,5 +1,6 @@
-package com.nutriplan.foodsearch.model;
+package com.nutriplan.foodsearch.dto;
 
+import com.nutriplan.foodsearch.model.Food;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 import lombok.Data;

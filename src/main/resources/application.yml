@@ -52,3 +52,7 @@ logging:
   level:
     com.nutriplan: DEBUG
 
+nutriplan:
+  api:
+    key: ${NUTRIPLAN_API_KEY}
+

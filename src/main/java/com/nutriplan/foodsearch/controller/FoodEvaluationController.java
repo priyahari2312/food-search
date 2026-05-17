@@ -1,7 +1,7 @@
 package com.nutriplan.foodsearch.controller;
 
-import com.nutriplan.foodsearch.model.EvaluatedFood;
-import com.nutriplan.foodsearch.model.EvaluationRequest;
+import com.nutriplan.foodsearch.dto.EvaluatedFood;
+import com.nutriplan.foodsearch.dto.EvaluationRequest;
 import com.nutriplan.foodsearch.service.FoodEvaluationService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.ArraySchema;

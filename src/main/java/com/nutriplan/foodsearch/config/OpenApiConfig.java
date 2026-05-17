@@ -69,7 +69,7 @@ public class OpenApiConfig {
                 """)
             .contact(new Contact()
                 .name("Tech Warriors — ReDi School Copenhagen")
-                .email("techwarriors@redi-school.org"))
+                .email("priyahariharan2312@gmail.com"))
             .license(new License()
                 .name("MIT")
                 .url("https://opensource.org/licenses/MIT"));

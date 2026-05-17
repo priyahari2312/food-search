@@ -5,6 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.util.UriComponentsBuilder;
 
 import java.util.List;
 import java.util.Map;
@@ -33,15 +34,25 @@ public class UsdaApiClient {
 
     private final RestClient restClient;
 
-    public UsdaApiClient(RestClient.Builder restClientBuilder) {
+    public UsdaApiClient(RestClient.Builder restClientBuilder,
+                         @Value("${usda.api.base-url}") String baseUrl,
+                         @Value("${usda.api.key}")      String apiKey,
+                         @Value("${usda.api.page-size}") int pageSize) {
+        this.baseUrl    = baseUrl;
+        this.apiKey     = apiKey;
+        this.pageSize   = pageSize;
         this.restClient = restClientBuilder.build();
+        log.info("UsdaApiClient baseUrl='{}'", baseUrl);  // ← add this
     }
 
     public UsdaSearchResponse search(String query) {
         log.debug("Calling USDA API for query: {}", query);
 
         return restClient.post()
-                .uri(baseUrl + "/foods/search?api_key=" + apiKey)
+                .uri(UriComponentsBuilder
+                        .fromUriString(baseUrl + "/foods/search")
+                        .queryParam("api_key", apiKey)
+                        .toUriString())
                 .header("Content-Type", "application/json")
                 .body(Map.of(
                         "query",     query,
