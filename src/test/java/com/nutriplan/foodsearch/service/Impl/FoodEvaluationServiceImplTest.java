@@ -5,10 +5,8 @@ import com.nutriplan.foodsearch.dto.EvaluationRequest;
 import com.nutriplan.foodsearch.dto.PatientContext;
 import com.nutriplan.foodsearch.dto.Verdict;
 import com.nutriplan.foodsearch.evaluator.ClinicalRuleEngine;
-import com.nutriplan.foodsearch.evaluator.FoodEvaluator;
 import com.nutriplan.foodsearch.model.Food;
 import com.nutriplan.foodsearch.service.FoodSearchService;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -30,7 +28,6 @@ class FoodEvaluationServiceImplTest {
 
     @Mock private FoodSearchService foodSearchService;
     @Mock private ClinicalRuleEngine ruleEngine;
-    @Mock private FoodEvaluator foodEvaluator;
 
     @InjectMocks
     private FoodEvaluationServiceImpl service;

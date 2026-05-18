@@ -5,6 +5,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
+import org.jspecify.annotations.NonNull;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -18,26 +19,6 @@ import java.util.List;
 /**
  * Servlet filter that validates the {@code X-API-Key} request header.
  *
- * <h3>Flow</h3>
- * <pre>
- *   Request arrives
- *     ├─ header missing or blank  → 401 Unauthorized (JSON)
- *     ├─ header value wrong       → 403 Forbidden (JSON)
- *     └─ header value correct     → sets SecurityContext → chain continues
- * </pre>
- *
- * <h3>Why OncePerRequestFilter?</h3>
- * Guarantees exactly one execution per request — safe for async dispatch
- * and forward dispatch chains in Spring MVC.
- *
- * <h3>What is NOT done here</h3>
- * <ul>
- *   <li>No database lookup — the key is compared directly to the configured
- *       value. For multi-tenant keys, replace with a key store lookup.</li>
- *   <li>No timing-safe comparison — {@link String#equals} is used here
- *       for clarity. For production hardening replace with
- *       {@code MessageDigest.isEqual()} to prevent timing attacks.</li>
- * </ul>
  */
 @Slf4j
 public class ApiKeyAuthFilter extends OncePerRequestFilter {
@@ -53,8 +34,8 @@ public class ApiKeyAuthFilter extends OncePerRequestFilter {
 
     @Override
     public void doFilterInternal(HttpServletRequest request,
-                                 HttpServletResponse response,
-                                 FilterChain filterChain)
+                                 @NonNull HttpServletResponse response,
+                                 @NonNull FilterChain filterChain)
             throws ServletException, IOException {
 
         String requestedKey = request.getHeader(API_KEY_HEADER);

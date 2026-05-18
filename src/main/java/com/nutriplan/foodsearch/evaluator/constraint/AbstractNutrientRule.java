@@ -1,12 +1,12 @@
 package com.nutriplan.foodsearch.evaluator.constraint;
 
-import com.nutriplan.foodsearch.evaluator.ClinicalRule;
-import com.nutriplan.foodsearch.evaluator.ConditionId;
 import com.nutriplan.foodsearch.dto.EvaluationResult;
-import com.nutriplan.foodsearch.evaluator.NutrientConstraint;
-import com.nutriplan.foodsearch.model.Food;
 import com.nutriplan.foodsearch.dto.PatientContext;
 import com.nutriplan.foodsearch.dto.Verdict;
+import com.nutriplan.foodsearch.evaluator.ClinicalRule;
+import com.nutriplan.foodsearch.evaluator.ConditionId;
+import com.nutriplan.foodsearch.evaluator.NutrientConstraint;
+import com.nutriplan.foodsearch.model.Food;
 import lombok.extern.slf4j.Slf4j;
 
 import java.lang.reflect.Field;
